@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="3.9.3">Jekyll</generator><link href="https://www.smurphin.com/feed.xml" rel="self" type="application/atom+xml" /><link href="https://www.smurphin.com/" rel="alternate" type="text/html" /><updated>2026-12-30T15:12:05+00:00</updated><id>https://www.smurphin.com/feed.xml</id><title type="html">Darren Murphy</title><author><name>Darren Murphy</name></author><entry><title type="html">Advent of Code tips and tricks</title><link href="https://www.smurphin.com/coding/2026/12/30/Advent-of-Code-tips-and-tricks.html" rel="alternate" type="text/html" title="Advent of Code tips and tricks" /><published>2026-12-30T00:00:00+00:00</published><updated>2026-12-30T00:00:00+00:00</updated><id>https://www.smurphin.com/coding/2026/12/30/Advent-of-Code-tips-and-tricks</id><content type="html" xml:base="https://www.smurphin.com/coding/2026/12/30/Advent-of-Code-tips-and-tricks.html">&lt;p&gt;These are compact memory jogs for &lt;a href=&quot;https://adventofcode.com/&quot; target=&quot;_blank&quot;&gt;Advent of Code&lt;/a&gt;: when a new puzzle has a familiar shape, reach for the small Python pattern below before over-engineering a solution. They are triggers and snippets, not write-ups of old puzzles. My solutions live in &lt;a href=&quot;https://github.com/smurphin/Advent_of_Code&quot; target=&quot;_blank&quot;&gt;smurphin/Advent_of_Code&lt;/a&gt;.&lt;/p&gt;
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="3.9.3">Jekyll</generator><link href="https://www.smurphin.com/feed.xml" rel="self" type="application/atom+xml" /><link href="https://www.smurphin.com/" rel="alternate" type="text/html" /><updated>2026-12-30T15:40:38+00:00</updated><id>https://www.smurphin.com/feed.xml</id><title type="html">Darren Murphy</title><author><name>Darren Murphy</name></author><entry><title type="html">Advent of Code tips and tricks</title><link href="https://www.smurphin.com/coding/2026/12/30/Advent-of-Code-tips-and-tricks.html" rel="alternate" type="text/html" title="Advent of Code tips and tricks" /><published>2026-12-30T00:00:00+00:00</published><updated>2026-12-30T00:00:00+00:00</updated><id>https://www.smurphin.com/coding/2026/12/30/Advent-of-Code-tips-and-tricks</id><content type="html" xml:base="https://www.smurphin.com/coding/2026/12/30/Advent-of-Code-tips-and-tricks.html">&lt;p&gt;These are compact memory jogs for &lt;a href=&quot;https://adventofcode.com/&quot; target=&quot;_blank&quot;&gt;Advent of Code&lt;/a&gt;: when a new puzzle has a familiar shape, reach for the small Python pattern below before over-engineering a solution. They are triggers and snippets, not write-ups of old puzzles. My solutions live in &lt;a href=&quot;https://github.com/smurphin/Advent_of_Code&quot; target=&quot;_blank&quot;&gt;smurphin/Advent_of_Code&lt;/a&gt;.&lt;/p&gt;
 
 &lt;!-- toc --&gt;
 
@@ -6,7 +6,7 @@
   &lt;li&gt;&lt;a href=&quot;#input-parsing&quot;&gt;Input parsing&lt;/a&gt;&lt;/li&gt;
   &lt;li&gt;&lt;a href=&quot;#frequency-counting&quot;&gt;Frequency counting&lt;/a&gt;&lt;/li&gt;
   &lt;li&gt;&lt;a href=&quot;#slicing-and-benchmarking&quot;&gt;Slicing and benchmarking&lt;/a&gt;&lt;/li&gt;
-  &lt;li&gt;&lt;a href=&quot;#modulo-and-2d-grids&quot;&gt;Modulo and 2D grids&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href=&quot;#modulo-cycles-and-2d-grids&quot;&gt;Modulo, cycles and 2D grids&lt;/a&gt;&lt;/li&gt;
   &lt;li&gt;&lt;a href=&quot;#interval-merging&quot;&gt;Interval merging&lt;/a&gt;&lt;/li&gt;
   &lt;li&gt;&lt;a href=&quot;#repeating-string-patterns&quot;&gt;Repeating string patterns&lt;/a&gt;&lt;/li&gt;
   &lt;li&gt;&lt;a href=&quot;#constrained-greedy-search&quot;&gt;Constrained greedy search&lt;/a&gt;&lt;/li&gt;
@@ -82,16 +82,141 @@
 &lt;span class=&quot;k&quot;&gt;print&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;sa&quot;&gt;f&lt;/span&gt;&lt;span class=&quot;s&quot;&gt;&quot;&lt;/span&gt;&lt;span class=&quot;si&quot;&gt;{&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;t2&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;-&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;t1&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;*&lt;/span&gt; &lt;span class=&quot;mi&quot;&gt;1000&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;:.&lt;/span&gt;&lt;span class=&quot;mi&quot;&gt;3&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;f&lt;/span&gt;&lt;span class=&quot;si&quot;&gt;}&lt;/span&gt;&lt;span class=&quot;s&quot;&gt; ms&quot;&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt;
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
 
-&lt;h2 id=&quot;modulo-and-2d-grids&quot;&gt;Modulo and 2D grids&lt;/h2&gt;
+&lt;h2 id=&quot;modulo-cycles-and-2d-grids&quot;&gt;Modulo, cycles and 2D grids&lt;/h2&gt;
 
-&lt;p&gt;&lt;strong&gt;Trigger:&lt;/strong&gt; Wrapping around circular lists, mapping 1D↔2D, or checking grid neighbors.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Trigger:&lt;/strong&gt; Wrapping around a circle, indexing a repeating pattern, measuring distance on a cycle, testing “every Nth” step, or mapping a flat index onto a grid.&lt;/p&gt;
+
+&lt;h3 id=&quot;the-core-idea&quot;&gt;The core idea&lt;/h3&gt;
+
+&lt;p&gt;When you divide &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;a&lt;/code&gt; by &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;b&lt;/code&gt;:&lt;/p&gt;
 
 &lt;ul&gt;
-  &lt;li&gt;&lt;strong&gt;Wrap-around:&lt;/strong&gt; &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;(pos + steps) % size&lt;/code&gt; (Python handles negative numbers cleanly: &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;-1 % 10 == 9&lt;/code&gt;).&lt;/li&gt;
-  &lt;li&gt;&lt;strong&gt;1D index to 2D &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;(row, col)&lt;/code&gt;:&lt;/strong&gt; &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;row = i // width&lt;/code&gt;, &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;col = i % width&lt;/code&gt;.&lt;/li&gt;
-  &lt;li&gt;&lt;strong&gt;2D grids already split into rows:&lt;/strong&gt; Use &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;enumerate()&lt;/code&gt; instead of flattening to 1D and back.&lt;/li&gt;
-  &lt;li&gt;&lt;strong&gt;Border/padding trick:&lt;/strong&gt; Wrap the grid in &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;#&lt;/code&gt; sentinel cells to eliminate boundary &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;if&lt;/code&gt; checks.&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;a // b&lt;/code&gt; (floor division):&lt;/strong&gt; how many &lt;strong&gt;full cycles&lt;/strong&gt; fit.&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;a % b&lt;/code&gt; (modulo):&lt;/strong&gt; the &lt;strong&gt;remainder&lt;/strong&gt;, which is where you land inside the current cycle. In Python, with &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;b &amp;gt; 0&lt;/code&gt;, the result is always between &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;0&lt;/code&gt; and &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;b - 1&lt;/code&gt;.&lt;/li&gt;
 &lt;/ul&gt;
+
+&lt;div class=&quot;language-text highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;Cycle length = 6  (indices: 0, 1, 2, 3, 4, 5)
+
+0 % 6 = 0    6 % 6 = 0
+1 % 6 = 1    7 % 6 = 1
+2 % 6 = 2    8 % 6 = 2
+3 % 6 = 3    9 % 6 = 3
+4 % 6 = 4   10 % 6 = 4
+5 % 6 = 5   11 % 6 = 5
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+
+&lt;h3 id=&quot;1-indexing-a-repeating-pattern&quot;&gt;1. Indexing a repeating pattern&lt;/h3&gt;
+
+&lt;p&gt;If a pattern like &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;&quot;RLL&quot;&lt;/code&gt; repeats forever and you need a far-off step, do not build a giant string. Wrap the index with &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;% len(pattern)&lt;/code&gt;.&lt;/p&gt;
+
+&lt;p&gt;Python lists are 0-indexed, so the formula depends on how the puzzle numbers the steps:&lt;/p&gt;
+
+&lt;div class=&quot;language-python highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;&lt;span class=&quot;n&quot;&gt;pattern&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;s&quot;&gt;&quot;RLL&quot;&lt;/span&gt;  &lt;span class=&quot;c1&quot;&gt;# len == 3
+&lt;/span&gt;
+&lt;span class=&quot;c1&quot;&gt;# 0-indexed step: first step is 0
+&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;step&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;mi&quot;&gt;5&lt;/span&gt;
+&lt;span class=&quot;n&quot;&gt;char&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;pattern&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;[&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;step&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;%&lt;/span&gt; &lt;span class=&quot;nb&quot;&gt;len&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;pattern&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)]&lt;/span&gt;          &lt;span class=&quot;c1&quot;&gt;# pattern[5 % 3] -&amp;gt; pattern[2] -&amp;gt; &apos;L&apos;
+&lt;/span&gt;
+&lt;span class=&quot;c1&quot;&gt;# 1-indexed step: first step is 1
+&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;step&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;mi&quot;&gt;5&lt;/span&gt;
+&lt;span class=&quot;n&quot;&gt;char&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;pattern&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;[(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;step&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;-&lt;/span&gt; &lt;span class=&quot;mi&quot;&gt;1&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;%&lt;/span&gt; &lt;span class=&quot;nb&quot;&gt;len&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;pattern&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)]&lt;/span&gt;    &lt;span class=&quot;c1&quot;&gt;# pattern[4 % 3] -&amp;gt; pattern[1] -&amp;gt; &apos;L&apos;
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+
+&lt;p&gt;&lt;strong&gt;Watch out for:&lt;/strong&gt; &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;pattern[step % len(pattern)]&lt;/code&gt; is wrong for 1-indexed steps. Step 1 would look up &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;pattern[1]&lt;/code&gt; instead of &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;pattern[0]&lt;/code&gt;.&lt;/p&gt;
+
+&lt;h3 id=&quot;2-moving-forward-and-backward-on-a-circle&quot;&gt;2. Moving forward and backward on a circle&lt;/h3&gt;
+
+&lt;p&gt;Python handles negative modulo cleanly by wrapping back into &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;0 .. size - 1&lt;/code&gt;:&lt;/p&gt;
+
+&lt;div class=&quot;language-python highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;&lt;span class=&quot;n&quot;&gt;size&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;mi&quot;&gt;10&lt;/span&gt;
+&lt;span class=&quot;n&quot;&gt;pos&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;mi&quot;&gt;2&lt;/span&gt;
+
+&lt;span class=&quot;n&quot;&gt;pos&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;pos&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;+&lt;/span&gt; &lt;span class=&quot;mi&quot;&gt;9&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;%&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;size&lt;/span&gt;  &lt;span class=&quot;c1&quot;&gt;# (2 + 9) % 10 = 11 % 10 = 1
+&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;pos&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;pos&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;-&lt;/span&gt; &lt;span class=&quot;mi&quot;&gt;5&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;%&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;size&lt;/span&gt;  &lt;span class=&quot;c1&quot;&gt;# (1 - 5) % 10 = -4 % 10 = 6
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+
+&lt;h3 id=&quot;3-forward-distance-between-two-points-on-a-cycle&quot;&gt;3. Forward distance between two points on a cycle&lt;/h3&gt;
+
+&lt;p&gt;Use &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;(end - start) % N&lt;/code&gt; to count steps moving forward on a cycle of length &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;N&lt;/code&gt;.&lt;/p&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;No wrap: &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;start = 1&lt;/code&gt;, &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;end = 4&lt;/code&gt; → &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;(4 - 1) % 6 = 3&lt;/code&gt; (&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;1 → 2 → 3 → 4&lt;/code&gt;)&lt;/li&gt;
+  &lt;li&gt;Wraps around: &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;start = 4&lt;/code&gt;, &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;end = 1&lt;/code&gt; → &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;(1 - 4) % 6 = -3 % 6 = 3&lt;/code&gt; (&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;4 → 5 → 0 → 1&lt;/code&gt;)&lt;/li&gt;
+  &lt;li&gt;Same spot: &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;start = 2&lt;/code&gt;, &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;end = 2&lt;/code&gt; → &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;(2 - 2) % 6 = 0&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;p&gt;This also works for 1-indexed positions (&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;1..6&lt;/code&gt;), because the &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;+1&lt;/code&gt; offsets cancel out in &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;end - start&lt;/code&gt;.&lt;/p&gt;
+
+&lt;p&gt;&lt;strong&gt;The gotcha:&lt;/strong&gt; if you must move at least 1 step, &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;start == end&lt;/code&gt; means &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;N&lt;/code&gt;, not &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;0&lt;/code&gt;. Use Python’s &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;or&lt;/code&gt; fallback:&lt;/p&gt;
+
+&lt;div class=&quot;language-python highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;&lt;span class=&quot;c1&quot;&gt;# start == end counts as a full cycle, not 0 steps
+&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;steps&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;end&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;-&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;start&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;%&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;N&lt;/span&gt; &lt;span class=&quot;ow&quot;&gt;or&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;N&lt;/span&gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+
+&lt;p&gt;&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;or&lt;/code&gt; returns the first truthy value. &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;0&lt;/code&gt; is falsy, and any non-zero integer is truthy.&lt;/p&gt;
+
+&lt;table&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th&gt;Case (&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;N = 6&lt;/code&gt;)&lt;/th&gt;
+      &lt;th&gt;&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;(end - start) % 6&lt;/code&gt;&lt;/th&gt;
+      &lt;th&gt;Truthy/Falsy&lt;/th&gt;
+      &lt;th&gt;Final result (&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;... or 6&lt;/code&gt;)&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td&gt;&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;1 → 4&lt;/code&gt;&lt;/td&gt;
+      &lt;td&gt;&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;3&lt;/code&gt;&lt;/td&gt;
+      &lt;td&gt;Truthy&lt;/td&gt;
+      &lt;td&gt;&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;3&lt;/code&gt;&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;4 → 1&lt;/code&gt;&lt;/td&gt;
+      &lt;td&gt;&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;3&lt;/code&gt;&lt;/td&gt;
+      &lt;td&gt;Truthy&lt;/td&gt;
+      &lt;td&gt;&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;3&lt;/code&gt;&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;2 → 2&lt;/code&gt;&lt;/td&gt;
+      &lt;td&gt;&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;0&lt;/code&gt;&lt;/td&gt;
+      &lt;td&gt;Falsy&lt;/td&gt;
+      &lt;td&gt;&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;6&lt;/code&gt;&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+
+&lt;p&gt;Alternative without &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;or&lt;/code&gt;: &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;(end - start - 1) % N + 1&lt;/code&gt;&lt;/p&gt;
+
+&lt;p&gt;&lt;strong&gt;Shortest distance, forward or backward:&lt;/strong&gt;&lt;/p&gt;
+
+&lt;div class=&quot;language-python highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;&lt;span class=&quot;n&quot;&gt;forward&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;end&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;-&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;start&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;%&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;N&lt;/span&gt;
+&lt;span class=&quot;n&quot;&gt;backward&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;start&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;-&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;end&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;%&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;N&lt;/span&gt;
+&lt;span class=&quot;n&quot;&gt;shortest&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;nb&quot;&gt;min&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;forward&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;backward&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+
+&lt;h3 id=&quot;4-every-nth-step&quot;&gt;4. Every Nth step&lt;/h3&gt;
+
+&lt;p&gt;A remainder of &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;0&lt;/code&gt; means the value divides evenly:&lt;/p&gt;
+
+&lt;div class=&quot;language-python highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;&lt;span class=&quot;k&quot;&gt;if&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;step&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;%&lt;/span&gt; &lt;span class=&quot;mi&quot;&gt;5&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;==&lt;/span&gt; &lt;span class=&quot;mi&quot;&gt;0&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;:&lt;/span&gt;
+    &lt;span class=&quot;c1&quot;&gt;# Triggers on step 0, 5, 10, 15, ...
+&lt;/span&gt;    &lt;span class=&quot;n&quot;&gt;handle_every_fifth_step&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;()&lt;/span&gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+
+&lt;p&gt;If the puzzle starts counting at step 1, decide whether step 0 should count before using this check.&lt;/p&gt;
+
+&lt;h3 id=&quot;5-1d-index-to-2d-grid-coordinates&quot;&gt;5. 1D index to 2D grid coordinates&lt;/h3&gt;
+
+&lt;p&gt;When a grid of width &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;W&lt;/code&gt; is stored as a flat 1D string or list:&lt;/p&gt;
+
+&lt;div class=&quot;language-python highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;&lt;span class=&quot;n&quot;&gt;row&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;i&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;//&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;width&lt;/span&gt;   &lt;span class=&quot;c1&quot;&gt;# How many full rows fit before index i
+&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;col&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;i&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;%&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;width&lt;/span&gt;    &lt;span class=&quot;c1&quot;&gt;# Remainder = position across the current row
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+
+&lt;p&gt;If the grid is already a list of rows (&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;grid[r][c]&lt;/code&gt;), skip this and use &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;enumerate()&lt;/code&gt; instead.&lt;/p&gt;
+
+&lt;p&gt;&lt;strong&gt;Border/padding trick:&lt;/strong&gt; wrap the grid in &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;#&lt;/code&gt; sentinel cells to eliminate boundary &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;if&lt;/code&gt; checks.&lt;/p&gt;
 
 &lt;div class=&quot;language-python highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;&lt;span class=&quot;k&quot;&gt;for&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;r&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;row&lt;/span&gt; &lt;span class=&quot;ow&quot;&gt;in&lt;/span&gt; &lt;span class=&quot;nb&quot;&gt;enumerate&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;grid&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;):&lt;/span&gt;
     &lt;span class=&quot;k&quot;&gt;for&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;c&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;cell&lt;/span&gt; &lt;span class=&quot;ow&quot;&gt;in&lt;/span&gt; &lt;span class=&quot;nb&quot;&gt;enumerate&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;row&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;):&lt;/span&gt;

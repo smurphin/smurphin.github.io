@@ -17,7 +17,7 @@ These are compact memory jogs for [Advent of Code](https://adventofcode.com/){:t
 - [Input parsing](#input-parsing)
 - [Frequency counting](#frequency-counting)
 - [Slicing and benchmarking](#slicing-and-benchmarking)
-- [Modulo and 2D grids](#modulo-and-2d-grids)
+- [Modulo, cycles and 2D grids](#modulo-cycles-and-2d-grids)
 - [Interval merging](#interval-merging)
 - [Repeating string patterns](#repeating-string-patterns)
 - [Constrained greedy search](#constrained-greedy-search)
@@ -91,14 +91,119 @@ t2 = time.perf_counter()
 print(f"{(t2 - t1) * 1000:.3f} ms")
 ```
 
-## Modulo and 2D grids
+## Modulo, cycles and 2D grids
 
-**Trigger:** Wrapping around circular lists, mapping 1D↔2D, or checking grid neighbors.
+**Trigger:** Wrapping around a circle, indexing a repeating pattern, measuring distance on a cycle, testing "every Nth" step, or mapping a flat index onto a grid.
 
-- **Wrap-around:** `(pos + steps) % size` (Python handles negative numbers cleanly: `-1 % 10 == 9`).
-- **1D index to 2D `(row, col)`:** `row = i // width`, `col = i % width`.
-- **2D grids already split into rows:** Use `enumerate()` instead of flattening to 1D and back.
-- **Border/padding trick:** Wrap the grid in `#` sentinel cells to eliminate boundary `if` checks.
+### The core idea
+
+When you divide `a` by `b`:
+
+- **`a // b` (floor division):** how many **full cycles** fit.
+- **`a % b` (modulo):** the **remainder**, which is where you land inside the current cycle. In Python, with `b > 0`, the result is always between `0` and `b - 1`.
+
+```text
+Cycle length = 6  (indices: 0, 1, 2, 3, 4, 5)
+
+0 % 6 = 0    6 % 6 = 0
+1 % 6 = 1    7 % 6 = 1
+2 % 6 = 2    8 % 6 = 2
+3 % 6 = 3    9 % 6 = 3
+4 % 6 = 4   10 % 6 = 4
+5 % 6 = 5   11 % 6 = 5
+```
+
+### 1. Indexing a repeating pattern
+
+If a pattern like `"RLL"` repeats forever and you need a far-off step, do not build a giant string. Wrap the index with `% len(pattern)`.
+
+Python lists are 0-indexed, so the formula depends on how the puzzle numbers the steps:
+
+```python
+pattern = "RLL"  # len == 3
+
+# 0-indexed step: first step is 0
+step = 5
+char = pattern[step % len(pattern)]          # pattern[5 % 3] -> pattern[2] -> 'L'
+
+# 1-indexed step: first step is 1
+step = 5
+char = pattern[(step - 1) % len(pattern)]    # pattern[4 % 3] -> pattern[1] -> 'L'
+```
+
+**Watch out for:** `pattern[step % len(pattern)]` is wrong for 1-indexed steps. Step 1 would look up `pattern[1]` instead of `pattern[0]`.
+
+### 2. Moving forward and backward on a circle
+
+Python handles negative modulo cleanly by wrapping back into `0 .. size - 1`:
+
+```python
+size = 10
+pos = 2
+
+pos = (pos + 9) % size  # (2 + 9) % 10 = 11 % 10 = 1
+pos = (pos - 5) % size  # (1 - 5) % 10 = -4 % 10 = 6
+```
+
+### 3. Forward distance between two points on a cycle
+
+Use `(end - start) % N` to count steps moving forward on a cycle of length `N`.
+
+- No wrap: `start = 1`, `end = 4` → `(4 - 1) % 6 = 3` (`1 → 2 → 3 → 4`)
+- Wraps around: `start = 4`, `end = 1` → `(1 - 4) % 6 = -3 % 6 = 3` (`4 → 5 → 0 → 1`)
+- Same spot: `start = 2`, `end = 2` → `(2 - 2) % 6 = 0`
+
+This also works for 1-indexed positions (`1..6`), because the `+1` offsets cancel out in `end - start`.
+
+**The gotcha:** if you must move at least 1 step, `start == end` means `N`, not `0`. Use Python's `or` fallback:
+
+```python
+# start == end counts as a full cycle, not 0 steps
+steps = (end - start) % N or N
+```
+
+`or` returns the first truthy value. `0` is falsy, and any non-zero integer is truthy.
+
+| Case (`N = 6`) | `(end - start) % 6` | Truthy/Falsy | Final result (`... or 6`) |
+| --- | --- | --- | --- |
+| `1 → 4` | `3` | Truthy | `3` |
+| `4 → 1` | `3` | Truthy | `3` |
+| `2 → 2` | `0` | Falsy | `6` |
+
+Alternative without `or`: `(end - start - 1) % N + 1`
+
+**Shortest distance, forward or backward:**
+
+```python
+forward = (end - start) % N
+backward = (start - end) % N
+shortest = min(forward, backward)
+```
+
+### 4. Every Nth step
+
+A remainder of `0` means the value divides evenly:
+
+```python
+if step % 5 == 0:
+    # Triggers on step 0, 5, 10, 15, ...
+    handle_every_fifth_step()
+```
+
+If the puzzle starts counting at step 1, decide whether step 0 should count before using this check.
+
+### 5. 1D index to 2D grid coordinates
+
+When a grid of width `W` is stored as a flat 1D string or list:
+
+```python
+row = i // width   # How many full rows fit before index i
+col = i % width    # Remainder = position across the current row
+```
+
+If the grid is already a list of rows (`grid[r][c]`), skip this and use `enumerate()` instead.
+
+**Border/padding trick:** wrap the grid in `#` sentinel cells to eliminate boundary `if` checks.
 
 ```python
 for r, row in enumerate(grid):
